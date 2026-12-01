@@ -1,0 +1,26 @@
+meta {
+  name: Unsupported Accept → 406
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}{{worldUrl}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: text/html
+}
+
+tests {
+  test("status 406", function () { expect(res.status).to.equal(406); });
+
+  test("is an RFC 9457 problem document", function () {
+    expect(res.headers["content-type"]).to.match(/^application\/problem\+json/);
+    expect(res.body.status).to.equal(res.status);
+    expect(res.body).to.have.property("type");
+    expect(res.body).to.have.property("title");
+  });
+}

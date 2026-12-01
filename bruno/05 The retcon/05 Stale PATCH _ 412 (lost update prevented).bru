@@ -1,0 +1,40 @@
+meta {
+  name: Stale PATCH → 412 (lost update prevented)
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{baseUrl}}{{veyneUrl}}
+  body: json
+  auth: basic
+}
+
+headers {
+  Content-Type: application/merge-patch+json
+  If-Match: {{veyneEtag}}
+}
+
+auth:basic {
+  username: gm_alice
+  password: alice-pass
+}
+
+body:json {
+  {
+    "name": "Lord Veyne the Kind"
+  }
+}
+
+tests {
+  test("status 412", function () { expect(res.status).to.equal(412); });
+
+  test("is an RFC 9457 problem document", function () {
+    expect(res.headers["content-type"]).to.match(/^application\/problem\+json/);
+    expect(res.body.status).to.equal(res.status);
+    expect(res.body).to.have.property("type");
+    expect(res.body).to.have.property("title");
+  });
+
+  test("version-conflict problem", function () { expect(res.body.type).to.contain("version-conflict"); });
+}

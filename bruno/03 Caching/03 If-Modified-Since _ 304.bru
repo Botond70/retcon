@@ -1,0 +1,19 @@
+meta {
+  name: If-Modified-Since → 304
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}{{veyneUrl}}
+  body: none
+  auth: none
+}
+
+headers {
+  If-Modified-Since: {{veyneLastModified}}
+}
+
+tests {
+  test("status 304", function () { expect(res.status).to.equal(304); });
+}

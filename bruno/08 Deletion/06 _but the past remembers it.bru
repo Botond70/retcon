@@ -1,0 +1,23 @@
+meta {
+  name: …but the past remembers it
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}{{castleUrl}}?at={{sessionAt}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 302", function () { expect(res.status).to.equal(302); });
+
+  test("redirects to the memento", function () { expect(res.headers["location"]).to.match(/\/versions\/1\?at=/); });
+}
+
+settings {
+  encodeUrl: false
+  followRedirects: false
+  maxRedirects: 0
+}

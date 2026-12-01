@@ -1,0 +1,22 @@
+meta {
+  name: Session is gone → 404
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}{{sessionUrl}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 404", function () { expect(res.status).to.equal(404); });
+
+  test("is an RFC 9457 problem document", function () {
+    expect(res.headers["content-type"]).to.match(/^application\/problem\+json/);
+    expect(res.body.status).to.equal(res.status);
+    expect(res.body).to.have.property("type");
+    expect(res.body).to.have.property("title");
+  });
+}

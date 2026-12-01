@@ -1,0 +1,28 @@
+meta {
+  name: If-None-Match → 304
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}{{veyneUrl}}
+  body: none
+  auth: basic
+}
+
+headers {
+  If-None-Match: {{veyneEtag}}
+}
+
+auth:basic {
+  username: gm_alice
+  password: alice-pass
+}
+
+tests {
+  test("status 304", function () { expect(res.status).to.equal(304); });
+
+  test("ETag repeated, no body", function () {
+    expect(res.headers["etag"]).to.equal(bru.getVar("veyneEtag"));
+  });
+}

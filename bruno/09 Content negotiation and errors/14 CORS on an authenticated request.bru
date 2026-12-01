@@ -1,0 +1,30 @@
+meta {
+  name: CORS on an authenticated request
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{baseUrl}}{{secretUrl}}
+  body: none
+  auth: basic
+}
+
+headers {
+  Origin: http://localhost:3000
+}
+
+auth:basic {
+  username: gm_alice
+  password: alice-pass
+}
+
+tests {
+  test("status 200", function () { expect(res.status).to.equal(200); });
+
+  test("CORS headers on the actual response", function () {
+    expect(res.headers["access-control-allow-origin"]).to.equal("http://localhost:3000");
+    expect(res.headers["access-control-allow-credentials"]).to.equal("true");
+    expect(res.headers["access-control-expose-headers"]).to.contain("ETag");
+  });
+}

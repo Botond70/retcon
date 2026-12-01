@@ -1,0 +1,30 @@
+meta {
+  name: Accept-Datetime on the original (TimeGate)
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}{{veyneUrl}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept-Datetime: {{veyneMementoDatetime}}
+}
+
+tests {
+  test("status 302", function () { expect(res.status).to.equal(302); });
+
+  test("redirect to version 1", function () {
+    expect(res.headers["location"]).to.match(/\/versions\/1\?at=/);
+    expect(res.headers["link"]).to.contain('rel="timemap"');
+  });
+}
+
+settings {
+  encodeUrl: false
+  followRedirects: false
+  maxRedirects: 0
+}

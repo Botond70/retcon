@@ -1,0 +1,21 @@
+meta {
+  name: TimeMap (version history)
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}{{veyneUrl}}/versions
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () { expect(res.status).to.equal(200); });
+
+  test("two mementos", function () {
+    expect(res.body.count).to.equal(2);
+    expect(res.body._links.memento.length).to.equal(2);
+    expect(res.body._links.original.href).to.equal(bru.getVar("veyneUrl"));
+  });
+}

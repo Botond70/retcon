@@ -1,0 +1,17 @@
+meta {
+  name: Lord Veyne today
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}{{veyneUrl}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () { expect(res.status).to.equal(200); });
+
+  test("the retcon stuck", function () { expect(res.body.name).to.equal("Lord Veyne, lich in disguise"); });
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Entry point (HEAD)
+  type: http
+  seq: 2
+}
+
+head {
+  url: {{baseUrl}}/
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () { expect(res.status).to.equal(200); });
+
+  test("same headers as GET, no body", function () {
+    expect(res.headers["etag"]).to.match(/^"[0-9a-f]+"$/);
+    expect(Number(res.headers["content-length"])).to.be.above(0);
+    expect(res.body || "").to.equal("");
+  });
+}

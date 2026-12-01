@@ -1,0 +1,17 @@
+meta {
+  name: Sessions
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/worlds/{{worldId}}/sessions
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () { expect(res.status).to.equal(200); });
+
+  test("lists the session", function () { expect(res.body.count).to.be.at.least(1); });
+}

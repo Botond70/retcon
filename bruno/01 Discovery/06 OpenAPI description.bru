@@ -1,0 +1,17 @@
+meta {
+  name: OpenAPI description
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/openapi.yaml
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () { expect(res.status).to.equal(200); });
+
+  test("is YAML", function () { expect(res.headers["content-type"]).to.equal("application/yaml"); });
+}

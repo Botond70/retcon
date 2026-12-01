@@ -1,0 +1,22 @@
+meta {
+  name: HEAD Lord Veyne
+  type: http
+  seq: 5
+}
+
+head {
+  url: {{baseUrl}}{{veyneUrl}}
+  body: none
+  auth: basic
+}
+
+auth:basic {
+  username: gm_alice
+  password: alice-pass
+}
+
+tests {
+  test("status 200", function () { expect(res.status).to.equal(200); });
+
+  test("HEAD has the GET's ETag", function () { expect(res.headers["etag"]).to.equal(bru.getVar("veyneEtag")); });
+}

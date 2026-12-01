@@ -1,0 +1,33 @@
+meta {
+  name: Bob cannot start a world → 403
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/worlds
+  body: json
+  auth: basic
+}
+
+auth:basic {
+  username: player_bob
+  password: bob-pass
+}
+
+body:json {
+  {
+    "name": "Bob's world"
+  }
+}
+
+tests {
+  test("status 403", function () { expect(res.status).to.equal(403); });
+
+  test("is an RFC 9457 problem document", function () {
+    expect(res.headers["content-type"]).to.match(/^application\/problem\+json/);
+    expect(res.body.status).to.equal(res.status);
+    expect(res.body).to.have.property("type");
+    expect(res.body).to.have.property("title");
+  });
+}

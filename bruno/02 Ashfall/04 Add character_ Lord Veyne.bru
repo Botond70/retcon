@@ -1,0 +1,56 @@
+meta {
+  name: Add character: Lord Veyne
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/worlds/{{worldId}}/entries
+  body: json
+  auth: basic
+}
+
+auth:basic {
+  username: gm_alice
+  password: alice-pass
+}
+
+body:json {
+  {
+    "kind": "character",
+    "name": "Lord Veyne",
+    "summary": "A kindly noble who shelters refugees.",
+    "relationships": [
+      {
+        "type": "member-of",
+        "target": "{{factionId}}"
+      },
+      {
+        "type": "lives-in",
+        "target": "{{castleId}}"
+      }
+    ]
+  }
+}
+
+script:pre-request {
+  // Relationship targets must be integers: patch the ids into the JSON body.
+  const body = req.getBody();
+  body.relationships[0].target = Number(bru.getVar("factionId"));
+  body.relationships[1].target = Number(bru.getVar("castleId"));
+  req.setBody(body);
+}
+
+script:post-response {
+  bru.setVar("veyneUrl", res.headers["location"]); bru.setVar("veyneId", res.body.id);
+}
+
+tests {
+  test("status 201", function () { expect(res.status).to.equal(201); });
+
+  test("related links point at the faction and the castle", function () {
+    expect(res.body._links.related.length).to.equal(2);
+    expect(res.body._links.related[0].name).to.equal("member-of");
+    expect(res.body._links["latest-version"].href).to.match(/\/versions\/1$/);
+  });
+}

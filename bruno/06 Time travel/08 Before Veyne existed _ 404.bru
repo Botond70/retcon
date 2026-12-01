@@ -1,0 +1,24 @@
+meta {
+  name: Before Veyne existed → 404
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}{{veyneUrl}}?at=2001-01-01T00:00:00Z
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 404", function () { expect(res.status).to.equal(404); });
+
+  test("is an RFC 9457 problem document", function () {
+    expect(res.headers["content-type"]).to.match(/^application\/problem\+json/);
+    expect(res.body.status).to.equal(res.status);
+    expect(res.body).to.have.property("type");
+    expect(res.body).to.have.property("title");
+  });
+
+  test("nothing-at-datetime problem", function () { expect(res.body.type).to.contain("nothing-at-datetime"); });
+}

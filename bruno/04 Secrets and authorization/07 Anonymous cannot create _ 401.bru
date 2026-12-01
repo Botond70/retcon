@@ -1,0 +1,29 @@
+meta {
+  name: Anonymous cannot create → 401
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/worlds/{{worldId}}/entries
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "kind": "place",
+    "name": "x"
+  }
+}
+
+tests {
+  test("status 401", function () { expect(res.status).to.equal(401); });
+
+  test("is an RFC 9457 problem document", function () {
+    expect(res.headers["content-type"]).to.match(/^application\/problem\+json/);
+    expect(res.body.status).to.equal(res.status);
+    expect(res.body).to.have.property("type");
+    expect(res.body).to.have.property("title");
+  });
+}

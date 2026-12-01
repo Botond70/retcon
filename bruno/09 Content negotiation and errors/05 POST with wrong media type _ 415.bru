@@ -1,0 +1,37 @@
+meta {
+  name: POST with wrong media type → 415
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/worlds/{{worldId}}/entries
+  body: text
+  auth: basic
+}
+
+headers {
+  Content-Type: text/plain
+}
+
+auth:basic {
+  username: gm_alice
+  password: alice-pass
+}
+
+body:text {
+  Lord Veyne
+}
+
+tests {
+  test("status 415", function () { expect(res.status).to.equal(415); });
+
+  test("is an RFC 9457 problem document", function () {
+    expect(res.headers["content-type"]).to.match(/^application\/problem\+json/);
+    expect(res.body.status).to.equal(res.status);
+    expect(res.body).to.have.property("type");
+    expect(res.body).to.have.property("title");
+  });
+
+  test("advertises Accept-Post", function () { expect(res.headers["accept-post"]).to.equal("application/json"); });
+}

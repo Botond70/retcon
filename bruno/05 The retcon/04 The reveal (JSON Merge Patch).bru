@@ -1,0 +1,48 @@
+meta {
+  name: The reveal (JSON Merge Patch)
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}{{veyneUrl}}
+  body: json
+  auth: basic
+}
+
+headers {
+  Content-Type: application/merge-patch+json
+  If-Match: {{veyneEtag}}
+}
+
+auth:basic {
+  username: gm_alice
+  password: alice-pass
+}
+
+body:json {
+  {
+    "name": "Lord Veyne, lich in disguise",
+    "summary": "Not kindly. Not alive."
+  }
+}
+
+script:pre-request {
+  await new Promise(r => setTimeout(r, 1200));
+}
+
+script:post-response {
+  bru.setVar("veyneEtag2", res.headers["etag"]);
+}
+
+tests {
+  test("status 200", function () { expect(res.status).to.equal(200); });
+
+  test("new version, new ETag", function () {
+    expect(res.body.version).to.equal(2);
+    expect(res.body.name).to.equal("Lord Veyne, lich in disguise");
+    expect(res.headers["etag"]).to.not.equal(bru.getVar("veyneEtag"));
+    expect(res.body._links["predecessor-version"].href).to.match(/\/versions\/1$/);
+  });
+  test("untouched members kept (merge patch)", function () { expect(res.body.relationships.length).to.equal(2); });
+}

@@ -1,0 +1,30 @@
+meta {
+  name: Entry point
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () { expect(res.status).to.equal(200); });
+
+  test("HAL with links to everything", function () {
+    expect(res.headers["content-type"]).to.equal("application/hal+json");
+    const l = res.body._links;
+    expect(l.self.href).to.equal("/");
+    expect(l["rc:worlds"].href).to.equal("/worlds");
+    expect(l["service-desc"].href).to.equal("/openapi.yaml");
+    expect(l["service-doc"].href).to.equal("/docs");
+    expect(l.curies[0].name).to.equal("rc");
+  });
+  test("caching and security headers", function () {
+    expect(res.headers["cache-control"]).to.equal("no-cache");
+    expect(res.headers["etag"]).to.match(/^"[0-9a-f]+"$/);
+    expect(res.headers["content-security-policy"]).to.contain("default-src 'none'");
+  });
+}

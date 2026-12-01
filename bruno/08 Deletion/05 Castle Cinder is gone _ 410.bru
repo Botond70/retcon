@@ -1,0 +1,22 @@
+meta {
+  name: Castle Cinder is gone → 410
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}{{castleUrl}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 410", function () { expect(res.status).to.equal(410); });
+
+  test("is an RFC 9457 problem document", function () {
+    expect(res.headers["content-type"]).to.match(/^application\/problem\+json/);
+    expect(res.body.status).to.equal(res.status);
+    expect(res.body).to.have.property("type");
+    expect(res.body).to.have.property("title");
+  });
+}

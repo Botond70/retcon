@@ -1,0 +1,24 @@
+meta {
+  name: Errors in XML for XML clients
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/worlds/999999
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/xml
+}
+
+tests {
+  test("status 404", function () { expect(res.status).to.equal(404); });
+
+  test("application/problem+xml", function () {
+    expect(res.headers["content-type"]).to.equal("application/problem+xml");
+    expect(res.body).to.contain("urn:ietf:rfc:7807");
+  });
+}

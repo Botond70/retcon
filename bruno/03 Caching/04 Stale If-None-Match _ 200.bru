@@ -1,0 +1,24 @@
+meta {
+  name: Stale If-None-Match → 200
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}{{veyneUrl}}
+  body: none
+  auth: basic
+}
+
+headers {
+  If-None-Match: "not-the-current-etag"
+}
+
+auth:basic {
+  username: gm_alice
+  password: alice-pass
+}
+
+tests {
+  test("status 200", function () { expect(res.status).to.equal(200); });
+}

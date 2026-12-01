@@ -1,0 +1,36 @@
+meta {
+  name: Malformed JSON → 400
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}{{veyneUrl}}
+  body: text
+  auth: basic
+}
+
+headers {
+  Content-Type: application/merge-patch+json
+  If-Match: {{veyneEtag2}}
+}
+
+auth:basic {
+  username: gm_alice
+  password: alice-pass
+}
+
+body:text {
+  { not json
+}
+
+tests {
+  test("status 400", function () { expect(res.status).to.equal(400); });
+
+  test("is an RFC 9457 problem document", function () {
+    expect(res.headers["content-type"]).to.match(/^application\/problem\+json/);
+    expect(res.body.status).to.equal(res.status);
+    expect(res.body).to.have.property("type");
+    expect(res.body).to.have.property("title");
+  });
+}

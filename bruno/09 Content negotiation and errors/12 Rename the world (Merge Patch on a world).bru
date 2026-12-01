@@ -1,0 +1,24 @@
+meta {
+  name: Rename the world (Merge Patch on a world)
+  type: http
+  seq: 12
+}
+
+get {
+  url: {{baseUrl}}{{worldUrl}}
+  body: none
+  auth: basic
+}
+
+auth:basic {
+  username: gm_alice
+  password: alice-pass
+}
+
+script:post-response {
+  bru.setVar("worldEtag", res.headers["etag"]);
+}
+
+tests {
+  test("status 200", function () { expect(res.status).to.equal(200); });
+}

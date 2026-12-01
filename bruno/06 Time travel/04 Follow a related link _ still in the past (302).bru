@@ -1,0 +1,26 @@
+meta {
+  name: Follow a related link → still in the past (302)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}{{relatedThen}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 302", function () { expect(res.status).to.equal(302); });
+
+  test("TimeGate redirects to the faction's memento for that moment", function () {
+    expect(res.headers["location"]).to.match(/\/versions\/\d+\?at=/);
+    expect(res.headers["vary"]).to.contain("Accept-Datetime");
+  });
+}
+
+settings {
+  encodeUrl: false
+  followRedirects: false
+  maxRedirects: 0
+}

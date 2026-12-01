@@ -1,0 +1,24 @@
+meta {
+  name: Alice deletes Castle Cinder
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{baseUrl}}{{castleUrl}}
+  body: none
+  auth: basic
+}
+
+headers {
+  If-Match: {{castleEtag}}
+}
+
+auth:basic {
+  username: gm_alice
+  password: alice-pass
+}
+
+tests {
+  test("status 204", function () { expect(res.status).to.equal(204); });
+}

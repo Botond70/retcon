@@ -1,0 +1,19 @@
+meta {
+  name: Entry point (OPTIONS)
+  type: http
+  seq: 3
+}
+
+options {
+  url: {{baseUrl}}/
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 204", function () { expect(res.status).to.equal(204); });
+
+  test("Allow lists the methods", function () {
+    expect(res.headers["allow"]).to.equal("GET, HEAD, OPTIONS");
+  });
+}

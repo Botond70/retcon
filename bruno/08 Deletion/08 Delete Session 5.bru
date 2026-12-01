@@ -1,0 +1,20 @@
+meta {
+  name: Delete Session 5
+  type: http
+  seq: 8
+}
+
+delete {
+  url: {{baseUrl}}{{sessionUrl}}
+  body: none
+  auth: basic
+}
+
+auth:basic {
+  username: gm_alice
+  password: alice-pass
+}
+
+tests {
+  test("status 204", function () { expect(res.status).to.equal(204); });
+}

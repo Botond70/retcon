@@ -1,0 +1,29 @@
+meta {
+  name: ETag differs per representation (XML)
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}{{veyneUrl}}
+  body: none
+  auth: basic
+}
+
+headers {
+  Accept: application/xml
+}
+
+auth:basic {
+  username: gm_alice
+  password: alice-pass
+}
+
+tests {
+  test("status 200", function () { expect(res.status).to.equal(200); });
+
+  test("XML has its own ETag", function () {
+    expect(res.headers["content-type"]).to.equal("application/xml");
+    expect(res.headers["etag"]).to.not.equal(bru.getVar("veyneEtag"));
+  });
+}

@@ -1,0 +1,32 @@
+meta {
+  name: Add faction: The Ember Court
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/worlds/{{worldId}}/entries
+  body: json
+  auth: basic
+}
+
+auth:basic {
+  username: gm_alice
+  password: alice-pass
+}
+
+body:json {
+  {
+    "kind": "faction",
+    "name": "The Ember Court",
+    "summary": "The ruling council of ash-nobles."
+  }
+}
+
+script:post-response {
+  bru.setVar("factionId", res.body.id);
+}
+
+tests {
+  test("status 201", function () { expect(res.status).to.equal(201); });
+}

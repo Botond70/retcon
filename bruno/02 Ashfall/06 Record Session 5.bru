@@ -1,0 +1,41 @@
+meta {
+  name: Record Session 5
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/worlds/{{worldId}}/sessions
+  body: json
+  auth: basic
+}
+
+auth:basic {
+  username: gm_alice
+  password: alice-pass
+}
+
+body:json {
+  {
+    "title": "Session 5 — The Ashen Gate",
+    "notes": "The party meets Lord Veyne."
+  }
+}
+
+script:pre-request {
+  await new Promise(r => setTimeout(r, 1200));
+}
+
+script:post-response {
+  bru.setVar("sessionUrl", res.headers["location"]);
+  bru.setVar("sessionId", res.body.id);
+  bru.setVar("sessionAt", res.body.recordedAt);
+}
+
+tests {
+  test("status 201", function () { expect(res.status).to.equal(201); });
+
+  test("session links to the canon as of now", function () {
+    expect(res.body._links.memento.href).to.contain("/entries?at=");
+  });
+}

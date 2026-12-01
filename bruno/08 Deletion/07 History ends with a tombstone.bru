@@ -1,0 +1,20 @@
+meta {
+  name: History ends with a tombstone
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}{{castleUrl}}/versions
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () { expect(res.status).to.equal(200); });
+
+  test("last version is the deletion", function () {
+    const v = res.body._embedded.versions;
+    expect(v[v.length - 1].deleted).to.equal(true);
+  });
+}

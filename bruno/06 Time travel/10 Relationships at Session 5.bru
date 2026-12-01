@@ -1,0 +1,20 @@
+meta {
+  name: Relationships at Session 5
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}{{veyneUrl}}/relationships?at={{sessionAt}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () { expect(res.status).to.equal(200); });
+
+  test("pinned relationships with target names", function () {
+    expect(res.body.count).to.equal(2);
+    expect(res.body._embedded.relationships[0].targetName).to.equal("The Ember Court");
+  });
+}

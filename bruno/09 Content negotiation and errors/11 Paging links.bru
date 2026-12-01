@@ -1,0 +1,21 @@
+meta {
+  name: Paging links
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/worlds?size=1
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () { expect(res.status).to.equal(200); });
+
+  test("first / next / last", function () {
+    expect(res.body._links.first.href).to.contain("page=1");
+    expect(res.body._links.last).to.have.property("href");
+    if (res.body.totalPages > 1) expect(res.body._links.next.href).to.contain("page=2");
+  });
+}

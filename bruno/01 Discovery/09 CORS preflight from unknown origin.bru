@@ -1,0 +1,22 @@
+meta {
+  name: CORS preflight from unknown origin
+  type: http
+  seq: 9
+}
+
+options {
+  url: {{baseUrl}}/worlds
+  body: none
+  auth: none
+}
+
+headers {
+  Origin: https://evil.example
+  Access-Control-Request-Method: POST
+}
+
+tests {
+  test("no CORS grant for unknown origins", function () {
+    expect(res.headers["access-control-allow-origin"]).to.be.undefined;
+  });
+}

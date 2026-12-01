@@ -1,0 +1,32 @@
+meta {
+  name: Add place: Castle Cinder
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/worlds/{{worldId}}/entries
+  body: json
+  auth: basic
+}
+
+auth:basic {
+  username: gm_alice
+  password: alice-pass
+}
+
+body:json {
+  {
+    "kind": "place",
+    "name": "Castle Cinder",
+    "summary": "A fortress on the caldera rim."
+  }
+}
+
+script:post-response {
+  bru.setVar("castleUrl", res.headers["location"]); bru.setVar("castleId", res.body.id);
+}
+
+tests {
+  test("status 201", function () { expect(res.status).to.equal(201); });
+}

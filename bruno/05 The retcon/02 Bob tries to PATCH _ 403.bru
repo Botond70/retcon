@@ -1,0 +1,38 @@
+meta {
+  name: Bob tries to PATCH → 403
+  type: http
+  seq: 2
+}
+
+patch {
+  url: {{baseUrl}}{{veyneUrl}}
+  body: json
+  auth: basic
+}
+
+headers {
+  Content-Type: application/merge-patch+json
+  If-Match: {{veyneEtag}}
+}
+
+auth:basic {
+  username: player_bob
+  password: bob-pass
+}
+
+body:json {
+  {
+    "name": "Bob was here"
+  }
+}
+
+tests {
+  test("status 403", function () { expect(res.status).to.equal(403); });
+
+  test("is an RFC 9457 problem document", function () {
+    expect(res.headers["content-type"]).to.match(/^application\/problem\+json/);
+    expect(res.body.status).to.equal(res.status);
+    expect(res.body).to.have.property("type");
+    expect(res.body).to.have.property("title");
+  });
+}

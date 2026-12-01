@@ -1,0 +1,37 @@
+meta {
+  name: PATCH without If-Match → 428
+  type: http
+  seq: 1
+}
+
+patch {
+  url: {{baseUrl}}{{veyneUrl}}
+  body: json
+  auth: basic
+}
+
+headers {
+  Content-Type: application/merge-patch+json
+}
+
+auth:basic {
+  username: gm_alice
+  password: alice-pass
+}
+
+body:json {
+  {
+    "name": "Lord Veyne, lich in disguise"
+  }
+}
+
+tests {
+  test("status 428", function () { expect(res.status).to.equal(428); });
+
+  test("is an RFC 9457 problem document", function () {
+    expect(res.headers["content-type"]).to.match(/^application\/problem\+json/);
+    expect(res.body.status).to.equal(res.status);
+    expect(res.body).to.have.property("type");
+    expect(res.body).to.have.property("title");
+  });
+}

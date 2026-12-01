@@ -1,0 +1,24 @@
+meta {
+  name: Get Castle Cinder
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}{{castleUrl}}
+  body: none
+  auth: basic
+}
+
+auth:basic {
+  username: gm_alice
+  password: alice-pass
+}
+
+script:post-response {
+  bru.setVar("castleEtag", res.headers["etag"]);
+}
+
+tests {
+  test("status 200", function () { expect(res.status).to.equal(200); });
+}

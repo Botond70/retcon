@@ -1,0 +1,40 @@
+meta {
+  name: PATCH with wrong media type → 415
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{baseUrl}}{{veyneUrl}}
+  body: json
+  auth: basic
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{veyneEtag}}
+}
+
+auth:basic {
+  username: gm_alice
+  password: alice-pass
+}
+
+body:json {
+  {
+    "name": "x"
+  }
+}
+
+tests {
+  test("status 415", function () { expect(res.status).to.equal(415); });
+
+  test("is an RFC 9457 problem document", function () {
+    expect(res.headers["content-type"]).to.match(/^application\/problem\+json/);
+    expect(res.body.status).to.equal(res.status);
+    expect(res.body).to.have.property("type");
+    expect(res.body).to.have.property("title");
+  });
+
+  test("advertises Accept-Patch", function () { expect(res.headers["accept-patch"]).to.equal("application/merge-patch+json"); });
+}

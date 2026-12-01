@@ -1,0 +1,20 @@
+meta {
+  name: User
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/users/gm_alice
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () { expect(res.status).to.equal(200); });
+
+  test("user links to their worlds", function () {
+    expect(res.body.role).to.equal("gm");
+    expect(res.body._links["rc:worlds"].href).to.equal("/worlds?owner=gm_alice");
+  });
+}

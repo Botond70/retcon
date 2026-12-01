@@ -1,0 +1,44 @@
+meta {
+  name: Bob forks Ashfall as of Session 5
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/worlds/{{worldId}}/forks
+  body: json
+  auth: basic
+}
+
+auth:basic {
+  username: player_bob
+  password: bob-pass
+}
+
+body:json {
+  {
+    "name": "Ashfall — the timeline where Veyne lived",
+    "session": "{{sessionId}}"
+  }
+}
+
+script:pre-request {
+  const body = req.getBody();
+  body.session = Number(bru.getVar("sessionId"));
+  req.setBody(body);
+}
+
+script:post-response {
+  bru.setVar("forkId", res.body.id);
+}
+
+tests {
+  test("status 201", function () { expect(res.status).to.equal(201); });
+
+  test("fork links back to its origin", function () {
+    expect(res.headers["location"]).to.match(/^\/worlds\/\d+$/);
+    expect(res.body._links.via.href).to.equal(bru.getVar("worldUrl"));
+    expect(res.body._links["rc:fork-point"].href).to.contain("?at=");
+    expect(res.body.owner).to.equal("player_bob");
+  });
+}

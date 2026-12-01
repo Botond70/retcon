@@ -1,0 +1,35 @@
+meta {
+  name: Method not allowed → 405
+  type: http
+  seq: 7
+}
+
+put {
+  url: {{baseUrl}}/worlds
+  body: json
+  auth: basic
+}
+
+auth:basic {
+  username: gm_alice
+  password: alice-pass
+}
+
+body:json {
+  {
+    "name": "x"
+  }
+}
+
+tests {
+  test("status 405", function () { expect(res.status).to.equal(405); });
+
+  test("is an RFC 9457 problem document", function () {
+    expect(res.headers["content-type"]).to.match(/^application\/problem\+json/);
+    expect(res.body.status).to.equal(res.status);
+    expect(res.body).to.have.property("type");
+    expect(res.body).to.have.property("title");
+  });
+
+  test("Allow header", function () { expect(res.headers["allow"]).to.contain("POST"); });
+}

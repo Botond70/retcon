@@ -1,0 +1,22 @@
+meta {
+  name: Bad paging parameter → 400
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/worlds?size=1000
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 400", function () { expect(res.status).to.equal(400); });
+
+  test("is an RFC 9457 problem document", function () {
+    expect(res.headers["content-type"]).to.match(/^application\/problem\+json/);
+    expect(res.body.status).to.equal(res.status);
+    expect(res.body).to.have.property("type");
+    expect(res.body).to.have.property("title");
+  });
+}

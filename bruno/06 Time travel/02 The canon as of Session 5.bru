@@ -1,0 +1,32 @@
+meta {
+  name: The canon as of Session 5
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}{{sessionMemento}}
+  body: none
+  auth: none
+}
+
+script:post-response {
+  const veyne = res.body._embedded.entries.find(e => e.name === "Lord Veyne");
+  bru.setVar("veyneThen", veyne._links.self.href);
+}
+
+tests {
+  test("status 200", function () { expect(res.status).to.equal(200); });
+
+  test("Veyne was still kindly back then", function () {
+    const names = res.body._embedded.entries.map(e => e.name);
+    expect(names).to.include("Lord Veyne");
+    expect(names).to.not.include("Lord Veyne, lich in disguise");
+  });
+  test("a pinned view of the past", function () {
+    expect(res.headers["memento-datetime"]).to.be.a("string");
+    expect(res.headers["cache-control"]).to.contain("immutable");
+    expect(res.body._links.original.href).to.match(/\/entries$/);
+    res.body._links.item.forEach(l => expect(l.href).to.contain("?at="));
+  });
+}

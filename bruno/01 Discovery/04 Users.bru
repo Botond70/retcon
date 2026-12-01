@@ -1,0 +1,21 @@
+meta {
+  name: Users
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/users
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () { expect(res.status).to.equal(200); });
+
+  test("embedded users with item links", function () {
+    expect(res.body._embedded.users.length).to.be.at.least(4);
+    expect(res.body._links.item.length).to.equal(res.body._embedded.users.length);
+    expect(res.headers["cache-control"]).to.contain("max-age");
+  });
+}

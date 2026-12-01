@@ -1,0 +1,36 @@
+meta {
+  name: PATCH world
+  type: http
+  seq: 13
+}
+
+patch {
+  url: {{baseUrl}}{{worldUrl}}
+  body: json
+  auth: basic
+}
+
+headers {
+  Content-Type: application/merge-patch+json
+  If-Match: {{worldEtag}}
+}
+
+auth:basic {
+  username: gm_alice
+  password: alice-pass
+}
+
+body:json {
+  {
+    "description": "The ash has started to fall upwards."
+  }
+}
+
+tests {
+  test("status 200", function () { expect(res.status).to.equal(200); });
+
+  test("description changed, name kept", function () {
+    expect(res.body.name).to.equal("Ashfall");
+    expect(res.body.description).to.equal("The ash has started to fall upwards.");
+  });
+}

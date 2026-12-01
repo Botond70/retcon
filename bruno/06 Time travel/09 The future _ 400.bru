@@ -1,0 +1,22 @@
+meta {
+  name: The future → 400
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}{{veyneUrl}}?at=2999-01-01T00:00:00Z
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 400", function () { expect(res.status).to.equal(400); });
+
+  test("is an RFC 9457 problem document", function () {
+    expect(res.headers["content-type"]).to.match(/^application\/problem\+json/);
+    expect(res.body.status).to.equal(res.status);
+    expect(res.body).to.have.property("type");
+    expect(res.body).to.have.property("title");
+  });
+}

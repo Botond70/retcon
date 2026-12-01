@@ -1,0 +1,19 @@
+meta {
+  name: Swagger UI (looser CSP)
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/docs
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () { expect(res.status).to.equal(200); });
+
+  test("Swagger UI has its own CSP", function () {
+    expect(res.headers["content-security-policy"]).to.contain("script-src 'self' https://cdn.jsdelivr.net");
+  });
+}

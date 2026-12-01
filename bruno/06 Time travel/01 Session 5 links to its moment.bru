@@ -1,0 +1,23 @@
+meta {
+  name: Session 5 links to its moment
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}{{sessionUrl}}
+  body: none
+  auth: none
+}
+
+script:pre-request {
+  await new Promise(r => setTimeout(r, 1200));
+}
+
+script:post-response {
+  bru.setVar("sessionMemento", res.body._links.memento.href);
+}
+
+tests {
+  test("status 200", function () { expect(res.status).to.equal(200); });
+}

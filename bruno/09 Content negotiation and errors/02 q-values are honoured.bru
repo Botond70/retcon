@@ -1,0 +1,20 @@
+meta {
+  name: q-values are honoured
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}{{worldUrl}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json;q=0.4, application/xml;q=0.9
+}
+
+tests {
+  test("status 200", function () { expect(res.status).to.equal(200); });
+  test("XML wins", function () { expect(res.headers["content-type"]).to.equal("application/xml"); });
+}

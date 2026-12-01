@@ -1,0 +1,24 @@
+meta {
+  name: World as XML
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}{{worldUrl}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/hal+xml
+}
+
+tests {
+  test("status 200", function () { expect(res.status).to.equal(200); });
+
+  test("HAL-XML", function () {
+    expect(res.headers["content-type"]).to.equal("application/hal+xml");
+    expect(res.body).to.contain("<resource href=");
+  });
+}

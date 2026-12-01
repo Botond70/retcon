@@ -1,0 +1,27 @@
+meta {
+  name: The fork's canon
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/worlds/{{forkId}}/entries
+  body: none
+  auth: basic
+}
+
+auth:basic {
+  username: player_bob
+  password: bob-pass
+}
+
+tests {
+  test("status 200", function () { expect(res.status).to.equal(200); });
+
+  test("copied as of Session 5, without the GM's secrets", function () {
+    const names = res.body._embedded.entries.map(e => e.name);
+    expect(names).to.include("Lord Veyne");
+    expect(names).to.not.include("Veyne's true allegiance");
+    expect(res.body.totalItems).to.equal(3);
+  });
+}

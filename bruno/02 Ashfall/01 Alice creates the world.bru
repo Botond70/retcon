@@ -1,0 +1,37 @@
+meta {
+  name: Alice creates the world
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/worlds
+  body: json
+  auth: basic
+}
+
+auth:basic {
+  username: gm_alice
+  password: alice-pass
+}
+
+body:json {
+  {
+    "name": "Ashfall",
+    "description": "A volcanic realm ruled by ash-nobles."
+  }
+}
+
+script:post-response {
+  bru.setVar("worldUrl", res.headers["location"]);
+  bru.setVar("worldId", res.body.id);
+}
+
+tests {
+  test("status 201", function () { expect(res.status).to.equal(201); });
+
+  test("Location of the new world", function () {
+    expect(res.headers["location"]).to.match(/^\/worlds\/\d+$/);
+    expect(res.body._links.edit.href).to.equal(res.headers["location"]);
+  });
+}

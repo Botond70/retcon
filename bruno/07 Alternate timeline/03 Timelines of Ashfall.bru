@@ -1,0 +1,19 @@
+meta {
+  name: Timelines of Ashfall
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/worlds/{{worldId}}/forks
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () { expect(res.status).to.equal(200); });
+
+  test("lists Bob's fork", function () {
+    expect(res.body._embedded.worlds.map(w => w.id)).to.include(Number(bru.getVar("forkId")));
+  });
+}
