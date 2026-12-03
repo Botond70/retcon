@@ -57,6 +57,19 @@ data in `retcon.db` (override with `DATABASE_URL`, e.g. `sqlite://data/retcon.db
 Migrations run automatically on start-up, and the demo users are seeded on the first run.
 Data survives restarts — delete `retcon.db` to start over.
 
+To populate a short, four-day story with version history and session checkpoints, start the
+server once to initialize the database and demo users, then run this in another terminal:
+
+```bash
+bash scripts/seed_demo.sh
+```
+
+The script uses `DATABASE_URL` when set (otherwise `retcon.db`) and requires the `sqlite3`
+CLI. It is safe to run again: an existing Blackwater demo is left unchanged. The story is
+stored as progressively updated entry versions, with each day marking a new version; Alice
+can browse its sessions and mementos, while Bob sees the Day 4 reveal but not the earlier
+secret account.
+
 | What | Where |
 |---|---|
 | API entry point | `GET http://localhost:8080/` |
