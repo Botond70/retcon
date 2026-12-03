@@ -1,7 +1,7 @@
 # Retcon — a time-travelling canon tracker API
 
 > **Excerpt.** Retcon is a RESTful hypermedia API for keeping track of the canon of a
-> fictional world — a D&D campaign, a novel series, a shared worldbuilding project.
+> fictional world — a tabletop campaign, a novel series, a shared worldbuilding project.
 > Characters, places, factions and events are linked *entries*. Every edit creates a new,
 > immutable version; nothing is ever overwritten. Any client can step back to any moment —
 > for example "the world as it was in session 5" — and keep browsing the **entire linked
